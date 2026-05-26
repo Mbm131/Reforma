@@ -66,11 +66,28 @@ alembic upgrade head
 ## Main Commands
 
 - `/start` — create or update Telegram user and show Web App button
+- `/checkin` — run a short structured state assessment
 - `/profile` — show current state map
 - `/tasks` — show today's tasks with Done buttons
 - `/balance` — show HRF balance and today's earned HRF
 - `/help` — command list
 - `/delete_data` — confirm and delete user data
+
+## Check-In Flow
+
+When the bot sees low energy, high stress, weak confidence or possible burnout risk, it offers a short check-in before giving a plan.
+
+The MVP check-in asks:
+
+- energy from 1 to 10
+- stress from 1 to 10
+- sleep quality
+- body tension
+- main pressure source
+- duration
+- desired support
+
+Answers are stored in `checkin_sessions` and `checkin_answers`. After completion, Re:Forma updates the psychological profile using direct user answers, raises confidence for energy/stress/sleep/body signals, and then offers Energy Reboot when appropriate.
 
 ## API Endpoints
 
@@ -82,6 +99,9 @@ alembic upgrade head
 - `GET /api/hrf/balance`
 - `GET /api/hrf/transactions`
 - `GET /api/webapp/home`
+- `GET /api/checkins/latest`
+- `POST /api/checkins/start`
+- `POST /api/checkins/{session_id}/answer`
 - `GET /api/admin/stats` with `X-Admin-Token`
 - `GET /privacy`
 

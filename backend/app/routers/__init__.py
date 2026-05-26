@@ -1,3 +1,3 @@
-from app.routers import admin, hrf, profile, tasks, users, webapp
+from app.routers import admin, checkins, hrf, profile, tasks, users, webapp
 
-__all__ = ["admin", "hrf", "profile", "tasks", "users", "webapp"]
+__all__ = ["admin", "checkins", "hrf", "profile", "tasks", "users", "webapp"]

@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import User
 from app.routers.deps import get_current_user
+from app.services.checkin_service import latest_session
 from app.services.hrf_service import earned_today
 from app.services.profile_service import ensure_profile
 from app.services.task_service import get_today_tasks
@@ -15,6 +16,7 @@ router = APIRouter(prefix="/api/webapp", tags=["webapp"])
 def home(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     profile = ensure_profile(db, user)
     tasks = get_today_tasks(db, user)
+    checkin = latest_session(db, user)
     done = len([task for task in tasks if task.status == "done"])
     progress = round(done / len(tasks) * 100) if tasks else 0
     return {
@@ -43,6 +45,15 @@ def home(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
             }
             for task in tasks
         ],
+        "latest_checkin": None
+        if checkin is None
+        else {
+            "id": checkin.id,
+            "status": checkin.status,
+            "created_at": checkin.created_at.isoformat(),
+            "completed_at": checkin.completed_at.isoformat() if checkin.completed_at else None,
+            "result": checkin.result_json or {},
+        },
         "progress": progress,
         "earned_today": earned_today(db, user),
     }

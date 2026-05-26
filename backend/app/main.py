@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.database import Base, engine
-from app.routers import admin, hrf, profile, tasks, users, webapp
+from app.routers import admin, checkins, hrf, profile, tasks, users, webapp
 
 settings = get_settings()
 
@@ -22,6 +22,7 @@ app.include_router(profile.router)
 app.include_router(tasks.router)
 app.include_router(hrf.router)
 app.include_router(webapp.router)
+app.include_router(checkins.router)
 app.include_router(admin.router)
 
 

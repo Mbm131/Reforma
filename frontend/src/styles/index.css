@@ -214,6 +214,52 @@ button {
   font-size: 18px;
 }
 
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.section-head span {
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #f7efd2;
+  color: #8b7100;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.checkin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.checkin-grid div {
+  min-height: 72px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #faf8f4;
+}
+
+.checkin-grid span {
+  color: #7d756b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.checkin-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+}
+
 .task-list {
   display: grid;
   gap: 10px;

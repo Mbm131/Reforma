@@ -76,3 +76,18 @@ class TransactionRead(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class CheckInSessionRead(BaseModel):
+    id: int
+    status: str
+    current_step: int
+    result_json: dict[str, Any]
+    created_at: datetime
+    completed_at: datetime | None = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CheckInAnswerIn(BaseModel):
+    answer_value: str

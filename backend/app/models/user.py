@@ -25,3 +25,4 @@ class User(Base):
     tasks = relationship("Task", back_populates="user", cascade="all, delete-orphan")
     hrf_transactions = relationship("HRFTransaction", back_populates="user", cascade="all, delete-orphan")
     recommendations = relationship("Recommendation", back_populates="user", cascade="all, delete-orphan")
+    checkin_sessions = relationship("CheckInSession", back_populates="user", cascade="all, delete-orphan")

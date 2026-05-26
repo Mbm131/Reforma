@@ -8,6 +8,22 @@ export type HomeData = {
     main_triggers: string[];
   };
   tasks: Task[];
+  latest_checkin: {
+    id: number;
+    status: string;
+    created_at: string;
+    completed_at: string | null;
+    result: {
+      energy_level?: number;
+      stress_level?: number;
+      mood_level?: number;
+      sleep_quality?: string;
+      body_tension?: string;
+      main_pressure?: string;
+      burnout_risk?: "low" | "medium" | "high";
+      recommended_protocol?: string;
+    };
+  } | null;
   progress: number;
   earned_today: number;
 };
